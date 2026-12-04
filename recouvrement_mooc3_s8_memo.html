@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aide-mémoire — MOOC 3 Process auto</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 3 · Process auto <span>/</span> Clôture</div><h1>Aide-mémoire</h1><p class="sous">L'essentiel du process auto</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>LOA ou LLD : ce qui change, ce qui ne change pas</h2>
+<div class="carte"><table><thead><tr><th></th><th>LOA</th><th>LLD</th></tr></thead><tbody>
+<tr><td><b>Nature</b></td><td>Location avec option d'achat — opération de crédit à la consommation</td><td>Location simple, sans option d'achat</td></tr>
+<tr><td><b>Propriétaire pendant le contrat</b></td><td>Le bailleur</td><td>Le bailleur</td></tr>
+<tr><td><b>En fin de contrat</b></td><td>Achat, restitution ou prolongation</td><td>Restitution uniquement</td></tr>
+<tr><td><b>Ce que l'on réclame après résiliation</b></td><td>Loyers échus, indemnité de résiliation, intérêts, frais justifiés</td><td>Loyers échus, indemnité de résiliation, intérêts, frais justifiés</td></tr>
+<tr><td><b>Délai pour agir contre un particulier</b></td><td>2 ans à compter du premier impayé non régularisé (forclusion)</td><td>2 ans (prescription)</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">À retenir</span>Dans les deux contrats, le bailleur est propriétaire : les outils pour récupérer le véhicule sont les mêmes. Le prix de revente du véhicule est imputé sur la dette selon le décompte ; en LOA consentie à un particulier, il entre une seule fois dans le calcul de l'indemnité de résiliation (C. consom., art. D. 312-18).</div></div>
+<h2><span class="num">2 ·</span>La chaîne du process auto</h2>
+<div class="carte"><table><thead><tr><th>Étape</th><th>Le bon réflexe</th><th>L'erreur à éviter</th></tr></thead><tbody>
+<tr><td><b>1. Impayés</b></td><td>Mise en demeure par lettre recommandée, puis résiliation ou déchéance du terme selon le contrat.</td><td>Prononcer la déchéance par lettre simple, sans mise en demeure.</td></tr>
+<tr><td><b>2. Titre</b></td><td>Règle de tri Concilian : injonction de payer jusqu'à 10 000 € inclus, assignation au-delà — en demandant aussi la restitution du véhicule.</td><td>Croire que la loi interdit l'injonction de payer au-dessus de 10 000 € : elle est possible quel que soit le montant. Croire que l'avocat est toujours obligatoire sur opposition au-delà de 10 000 € : pas devant le juge des contentieux de la protection (crédit à la consommation, dont la LOA).</td></tr>
+<tr><td><b>3. Récupérer</b></td><td>Saisie-appréhension : avec titre, ou sur injonction du juge de l'exécution. Le véhicule avance en parallèle de la dette.</td><td>Attendre le jugement sur la dette pour s'occuper du véhicule.</td></tr>
+<tr><td><b>4. Bloquer</b></td><td>Pratique Concilian : déclaration au SIV par le commissaire de justice chargé d'exécuter le titre, pour empêcher la revente, même sans savoir où est le véhicule. Elle ne le ramène pas.</td><td>Ne rien faire faute de localiser la voiture.</td></tr>
+<tr><td><b>5. Introuvable</b></td><td>Demander le procès-verbal (PV de détournement), puis examiner le dossier : plainte pour abus de confiance décidée au cas par cas.</td><td>Oublier de demander le procès-verbal ; croire qu'il prouve à lui seul l'infraction ; porter plainte pour vol.</td></tr>
+<tr><td><b>6. Après la vente</b></td><td>Décompte écrit ; traiter la soulte ; mettre à jour le statut du bien dans l'outil.</td><td>Conserver un excédent ; déduire deux fois le prix de vente ; laisser un statut périmé dans l'outil.</td></tr>
+<tr><td><b>7. Piloter</b></td><td>Revues régulières, relances, ciblage mensuel des études en contre-performance.</td><td>Confier l'exécution puis ne plus suivre.</td></tr>
+</tbody></table></div>
+<h2><span class="num">3 ·</span>Les délais à connaître</h2>
+<div class="carte"><table><thead><tr><th>Situation</th><th>Acte</th><th>Délai</th></tr></thead><tbody>
+<tr><td>Titre en main, locataire présent qui ne propose pas de rapporter le véhicule à ses frais</td><td>Appréhension immédiate</td><td class="n">Aucun</td></tr>
+<tr><td>Titre en main, autres cas (en principe)</td><td>Commandement de délivrer ou de restituer</td><td class="n">8 jours</td></tr>
+<tr><td>Véhicule chez un tiers</td><td>Sommation de remettre, puis juge de l'exécution</td><td class="n">8 jours</td></tr>
+<tr><td>Pas de titre</td><td>Ordonnance d'injonction de délivrer ou de restituer : rendre ou s'opposer</td><td class="n">15 jours</td></tr>
+<tr><td>Opposition à cette ordonnance</td><td>Saisine du juge du fond par le bailleur, à compter de la signification</td><td class="n">2 mois</td></tr>
+<tr><td>Déclaration au SIV</td><td>Signification au débiteur, à peine de caducité</td><td class="n">8 jours</td></tr>
+<tr><td>Déclaration au SIV</td><td>Durée d'effet, renouvelable</td><td class="n">2 ans</td></tr>
+<tr><td>Ordonnance d'injonction de payer rendue depuis le 1er septembre 2026</td><td>Signification au débiteur, à compter de la date de l'ordonnance, sinon elle est non avenue (6 mois pour les ordonnances antérieures)</td><td class="n">3 mois</td></tr><tr><td>Ordonnance d'injonction de payer signifiée à la personne du débiteur</td><td>Opposition, à compter de la signification (signification non faite à personne : le délai court à partir du premier acte signifié à personne ou de la première mesure d'exécution qui rend ses biens indisponibles)</td><td class="n">1 mois</td></tr>
+</tbody></table></div>
+<h2><span class="num">4 ·</span>Les questions à poser en revue</h2>
+<div class="carte"><ul>
+<li>La requête a-t-elle été déposée ? L'ordonnance a-t-elle été rendue ?</li>
+<li>A-t-on obtenu l'exécutoire ?</li>
+<li>L'acte a-t-il été signifié au débiteur ?</li>
+<li>Le commissaire de justice s'est-il rendu chez le client ? Avec quel résultat ?</li>
+</ul>
+<div class="enc okb"><span class="t">Le réflexe</span>Grosses études : envoyer la liste des dossiers avant la revue. Petites études : un mail suffit. En début de mois : cibler les études en contre-performance.</div>
+<p class="ref">Sources : Code des procédures civiles d'exécution, art. L. 222-1 et s., R. 222-1 à R. 222-17, L. 223-1, R. 223-2 à R. 223-4 ; Code de procédure civile, art. 761 et art. 1405 et s. (décret n° 2026-96 du 16 février 2026) ; Code de la consommation, art. D. 312-18 ; Code de la consommation, art. L. 218-2 et R. 312-35 ; Code pénal, art. 314-1.</p></div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
